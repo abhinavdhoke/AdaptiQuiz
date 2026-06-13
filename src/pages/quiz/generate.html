@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generate AI Quiz - AdaptQuiz</title>
+  <link rel="stylesheet" href="../../css/global.css">
+  <style>
+    .generate-container {
+      max-width: 620px;
+      margin: 40px auto;
+    }
+
+    .generate-card {
+      padding: 40px;
+    }
+
+    .generate-title {
+      font-size: 28px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .generate-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-align: center;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    /* Checkbox stylings */
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 24px;
+      margin-bottom: 32px;
+      cursor: pointer;
+    }
+
+    .checkbox-input {
+      margin-top: 3px;
+      accent-color: var(--accent-cyan);
+      cursor: pointer;
+    }
+
+    .checkbox-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .no-notes-alert {
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      color: #f87171;
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      margin-bottom: 24px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Blurry Background Elements -->
+  <div class="glow-blob glow-blob-purple"></div>
+  <div class="glow-blob glow-blob-cyan"></div>
+
+  <div class="app-container">
+    <!-- Dynamic Header -->
+    <header class="app-header" id="app-header"></header>
+    
+    <div class="main-wrapper">
+      <!-- Dynamic Sidebar -->
+      <aside class="sidebar" id="app-sidebar"></aside>
+      
+      <!-- Main Content -->
+      <main class="content-area animate-fade-in-up">
+        
+        <div class="generate-container">
+          <div class="panel-card generate-card panel-card-accent-border">
+            <h1 class="generate-title">Generate AI Quiz</h1>
+            <p class="generate-desc">Customize the difficulty and length to generate a personalized adaptive quiz from your notes.</p>
+
+            <div class="no-notes-alert" id="no-notes-alert">
+              <strong>No notes available!</strong> Please upload some study material in the Knowledge Base before generating a quiz.
+            </div>
+
+            <form id="generate-form">
+              <!-- Select Note -->
+              <div class="form-group">
+                <label for="select-note" class="form-label">Select Note</label>
+                <select id="select-note" class="form-select" required>
+                  <option value="" disabled selected>Loading notes...</option>
+                </select>
+              </div>
+
+              <!-- Difficulty Level -->
+              <div class="form-group">
+                <label for="difficulty" class="form-label">Difficulty Level</label>
+                <select id="difficulty" class="form-select" required>
+                  <option value="Easy">Easy</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="Hard">Hard</option>
+                </select>
+              </div>
+
+              <!-- Number of Questions -->
+              <div class="form-group">
+                <label for="question-count" class="form-label">Number of Questions</label>
+                <input type="number" id="question-count" class="form-input" min="5" max="30" value="10" required>
+              </div>
+
+              <!-- Adaptive Checkbox -->
+              <div class="checkbox-group" id="adaptive-group">
+                <input type="checkbox" id="enable-adaptive" class="checkbox-input">
+                <label for="enable-adaptive" class="checkbox-label">
+                  Enable Adaptive Mode (Questions scale in difficulty based on your answers)
+                </label>
+              </div>
+
+              <!-- Generate Action -->
+              <button type="submit" class="btn-primary-gradient" style="width: 100%">
+                Generate AI Quiz
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="../../js/layout.js"></script>
+  <script type="module" src="../../js/generate.js"></script>
+</body>
+</html>

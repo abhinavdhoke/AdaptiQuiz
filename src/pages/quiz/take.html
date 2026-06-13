@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Take Quiz - AdaptQuiz</title>
+  <link rel="stylesheet" href="../../css/global.css">
+  <style>
+    .quiz-container {
+      max-width: 760px;
+      margin: 20px auto;
+    }
+
+    .quiz-header-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .badge-diff-easy {
+      background-color: rgba(16, 185, 129, 0.15);
+      color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    .badge-diff-medium {
+      background-color: rgba(245, 158, 11, 0.15);
+      color: var(--warning);
+      border: 1px solid rgba(245, 158, 11, 0.2);
+    }
+
+    .badge-diff-hard {
+      background-color: rgba(239, 68, 68, 0.15);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+
+    .badge-adaptive {
+      background-color: rgba(0, 210, 255, 0.15);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(0, 210, 255, 0.2);
+    }
+
+    .quiz-card {
+      padding: 40px;
+      position: relative;
+    }
+
+    .quiz-progress-section {
+      margin-bottom: 32px;
+    }
+
+    .quiz-progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .quiz-progress-bar {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      background: var(--primary-gradient);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .question-difficulty-tag {
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .question-text {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 32px;
+      color: var(--text-primary);
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .option-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 18px 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: all var(--transition-speed);
+      text-align: left;
+    }
+
+    body.light-theme .option-card {
+      background: rgba(0, 0, 0, 0.02);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .option-card:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--card-border-active);
+    }
+
+    body.light-theme .option-card:hover {
+      background: rgba(0, 0, 0, 0.04);
+    }
+
+    .option-card.selected {
+      border-color: var(--accent-cyan);
+      background: rgba(0, 210, 255, 0.08);
+      box-shadow: 0 0 15px rgba(0, 210, 255, 0.1);
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text-secondary);
+      transition: all var(--transition-speed);
+    }
+
+    body.light-theme .option-letter {
+      background: rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .option-card.selected .option-letter {
+      background: var(--accent-cyan);
+      color: #0b0d19;
+      border-color: transparent;
+    }
+
+    .option-content {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--grid-color);
+      padding-top: 24px;
+    }
+
+    .quiz-timer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .timer-icon {
+      color: var(--accent-cyan);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Blurry Background Elements -->
+  <div class="glow-blob glow-blob-purple"></div>
+  <div class="glow-blob glow-blob-cyan"></div>
+
+  <div class="app-container">
+    <!-- Dynamic Header -->
+    <header class="app-header" id="app-header"></header>
+    
+    <div class="main-wrapper">
+      <!-- Dynamic Sidebar -->
+      <aside class="sidebar" id="app-sidebar"></aside>
+      
+      <!-- Main Content -->
+      <main class="content-area animate-fade-in-up">
+        
+        <div class="quiz-container">
+          
+          <!-- Quiz Info bar -->
+          <div class="quiz-header-info">
+            <h2 id="quiz-title-header" style="font-size: 18px; font-weight: 700;">Quiz Session</h2>
+            <div style="display: flex; gap: 8px;">
+              <span id="badge-adaptive" class="badge badge-adaptive" style="display:none;">Adaptive</span>
+              <span id="badge-base-diff" class="badge">Medium</span>
+            </div>
+          </div>
+
+          <!-- Main Question Box -->
+          <div class="panel-card quiz-card">
+            
+            <!-- Progress Section -->
+            <div class="quiz-progress-section">
+              <div class="quiz-progress-text">
+                <span id="question-index-text">Question 1 of 10</span>
+                <span id="question-percent-text">10% Complete</span>
+              </div>
+              <div class="quiz-progress-bar">
+                <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+              </div>
+            </div>
+
+            <!-- Question Area -->
+            <span id="question-difficulty-badge" class="badge question-difficulty-tag">Easy</span>
+            <div class="question-text" id="question-text">
+              Loading question text...
+            </div>
+
+            <!-- Options Options -->
+            <div class="options-grid" id="options-container">
+              <!-- Choices rendered by take.js -->
+            </div>
+
+            <!-- Quiz Controls Footer -->
+            <div class="quiz-footer">
+              <div class="quiz-timer">
+                <svg class="timer-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span id="quiz-timer-text">00:00</span>
+              </div>
+              
+              <button class="btn-primary-gradient" id="next-btn" disabled>
+                Next Question
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="../../js/layout.js"></script>
+  <script type="module" src="../../js/take.js"></script>
+</body>
+</html>

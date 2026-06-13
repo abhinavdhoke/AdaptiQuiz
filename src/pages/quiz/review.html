@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Review - AdaptQuiz</title>
+  <link rel="stylesheet" href="../../css/global.css">
+  <style>
+    .review-container {
+      max-width: 800px;
+      margin: 20px auto;
+    }
+
+    .results-panel {
+      text-align: center;
+      padding: 40px;
+      margin-bottom: 32px;
+    }
+
+    .score-circle {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: rgba(0, 210, 255, 0.05);
+      border: 3px solid var(--accent-cyan);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      box-shadow: 0 0 25px rgba(0, 210, 255, 0.15);
+    }
+
+    .score-num {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .score-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--text-secondary);
+      letter-spacing: 0.5px;
+    }
+
+    .results-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 500px;
+      margin: 0 auto 32px;
+    }
+
+    .result-stat-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 12px;
+      border-radius: 8px;
+    }
+
+    body.light-theme .result-stat-card {
+      background: rgba(0, 0, 0, 0.02);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .result-stat-val {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .result-stat-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .results-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .btn-secondary {
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-primary);
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all var(--transition-speed);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    body.light-theme .btn-secondary {
+      background-color: rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-color: var(--text-secondary);
+    }
+
+    /* Answers Review List */
+    .answers-review-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .review-item {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      transition: border-color var(--transition-speed);
+    }
+
+    .review-item-header {
+      padding: 20px 24px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+
+    .review-item-title-col {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .indicator-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .indicator-correct {
+      background-color: rgba(16, 185, 129, 0.1);
+      color: var(--success);
+    }
+
+    .indicator-incorrect {
+      background-color: rgba(239, 68, 68, 0.1);
+      color: var(--danger);
+    }
+
+    .q-text-summary {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text-primary);
+      text-align: left;
+    }
+
+    .toggle-arrow {
+      color: var(--text-muted);
+      transition: transform var(--transition-speed);
+    }
+
+    .review-item.open .toggle-arrow {
+      transform: rotate(180deg);
+    }
+
+    .review-item-body {
+      padding: 0 24px 24px 64px;
+      display: none;
+      border-top: 1px solid var(--grid-color);
+      padding-top: 20px;
+    }
+
+    .review-item.open .review-item-body {
+      display: block;
+    }
+
+    /* Options in review */
+    .review-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .review-opt {
+      padding: 12px 18px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.01);
+    }
+
+    body.light-theme .review-opt {
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      background: rgba(0, 0, 0, 0.01);
+    }
+
+    .review-opt-correct {
+      border-color: var(--success) !important;
+      background-color: rgba(16, 185, 129, 0.08) !important;
+      color: #ffffff;
+    }
+    
+    body.light-theme .review-opt-correct {
+      color: #065f46;
+    }
+
+    .review-opt-incorrect {
+      border-color: var(--danger) !important;
+      background-color: rgba(239, 68, 68, 0.08) !important;
+      color: #ffffff;
+    }
+    
+    body.light-theme .review-opt-incorrect {
+      color: #991b1b;
+    }
+
+    .review-opt-lbl {
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .review-opt-correct .review-opt-lbl {
+      color: var(--success);
+    }
+
+    .review-opt-incorrect .review-opt-lbl {
+      color: var(--danger);
+    }
+
+    .explanation-box {
+      background: rgba(0, 210, 255, 0.05);
+      border: 1.5px solid rgba(0, 210, 255, 0.15);
+      border-radius: 6px;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    body.light-theme .explanation-box {
+      background: rgba(155, 81, 224, 0.03);
+      border-color: rgba(155, 81, 224, 0.15);
+    }
+
+    .explanation-title {
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin-bottom: 4px;
+    }
+
+    body.light-theme .explanation-title {
+      color: var(--accent-purple);
+    }
+  </style>
+</head>
+<body>
+  <!-- Blurry Background Elements -->
+  <div class="glow-blob glow-blob-purple"></div>
+  <div class="glow-blob glow-blob-cyan"></div>
+
+  <div class="app-container">
+    <!-- Dynamic Header -->
+    <header class="app-header" id="app-header"></header>
+    
+    <div class="main-wrapper">
+      <!-- Dynamic Sidebar -->
+      <aside class="sidebar" id="app-sidebar"></aside>
+      
+      <!-- Main Content -->
+      <main class="content-area animate-fade-in-up">
+        
+        <div class="review-container">
+          
+          <!-- Results Card -->
+          <div class="panel-card results-panel panel-card-accent-border">
+            <h1 style="font-size: 28px; font-weight: 700; margin-bottom: 24px;" id="results-title">Quiz Completed!</h1>
+            
+            <div class="score-circle">
+              <span class="score-num" id="score-fraction">8/10</span>
+              <span class="score-label">Score</span>
+            </div>
+
+            <!-- Stats details row -->
+            <div class="results-stats-row">
+              <div class="result-stat-card">
+                <div class="result-stat-val" id="score-accuracy">80%</div>
+                <div class="result-stat-lbl">Accuracy</div>
+              </div>
+              <div class="result-stat-card">
+                <div class="result-stat-val" id="score-time">01:45</div>
+                <div class="result-stat-lbl">Time Spent</div>
+              </div>
+              <div class="result-stat-card">
+                <div class="result-stat-val" id="score-mode">Standard</div>
+                <div class="result-stat-lbl">Quiz Mode</div>
+              </div>
+            </div>
+
+            <!-- Actions buttons -->
+            <div class="results-actions">
+              <a href="/src/pages/quiz/generate.html" class="btn-primary-gradient">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                </svg>
+                New Quiz
+              </a>
+              <a href="/src/pages/student/dashboard.html" class="btn-secondary">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+                </svg>
+                Dashboard
+              </a>
+              <a href="/src/pages/quiz/history.html" class="btn-secondary">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                History
+              </a>
+            </div>
+          </div>
+
+          <!-- Question-by-Question Review List -->
+          <h2 class="answers-review-title">Review Answers</h2>
+          <div id="questions-review-list">
+            <!-- Questions cards injected dynamically by review.js -->
+          </div>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="../../js/layout.js"></script>
+  <script type="module" src="../../js/review.js"></script>
+</body>
+</html>

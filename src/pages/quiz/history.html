@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz History - AdaptQuiz</title>
+  <link rel="stylesheet" href="../../css/global.css">
+  <style>
+    /* Demo Controls */
+    .demo-controls {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px dashed rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      font-size: 13px;
+      align-items: center;
+      color: var(--text-secondary);
+    }
+    
+    body.light-theme .demo-controls {
+      background: rgba(0, 0, 0, 0.02);
+      border: 1px dashed rgba(0, 0, 0, 0.1);
+    }
+
+    .demo-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 4px 10px;
+      color: var(--text-primary);
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all var(--transition-speed);
+    }
+
+    body.light-theme .demo-btn {
+      background: rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .demo-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--accent-cyan);
+    }
+
+    .demo-btn.active {
+      background: var(--primary-gradient);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .loading-text-centered {
+      text-align: center;
+      padding: 40px !important;
+      color: var(--text-secondary) !important;
+      font-style: italic;
+    }
+
+    .empty-text-centered {
+      text-align: center;
+      padding: 40px !important;
+      color: var(--text-muted) !important;
+    }
+
+    .action-btn-review {
+      color: var(--accent-cyan);
+    }
+    
+    .action-btn-review:hover {
+      background-color: rgba(0, 210, 255, 0.1);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <!-- Blurry Background Elements -->
+  <div class="glow-blob glow-blob-purple"></div>
+  <div class="glow-blob glow-blob-cyan"></div>
+
+  <div class="app-container">
+    <!-- Dynamic Header -->
+    <header class="app-header" id="app-header"></header>
+    
+    <div class="main-wrapper">
+      <!-- Dynamic Sidebar -->
+      <aside class="sidebar" id="app-sidebar"></aside>
+      
+      <!-- Main Content -->
+      <main class="content-area animate-fade-in-up">
+        
+        <div class="page-title-container">
+          <h1 class="page-title">Quiz History</h1>
+          <button class="btn-secondary" id="clear-history-btn">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+            Clear History
+          </button>
+        </div>
+
+        <!-- History Table Panel -->
+        <div class="table-container">
+          <table class="custom-table" id="history-table">
+            <thead>
+              <tr>
+                <th style="width: 35%">Title</th>
+                <th style="width: 15%">Difficulty</th>
+                <th style="width: 15%">Adaptive</th>
+                <th style="width: 20%">Date Created</th>
+                <th style="width: 15%">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="history-table-body">
+              <!-- Injected dynamically by history.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Demo Control Panel to replicate screenshot states -->
+        <div class="demo-controls">
+          <span><strong>Developer Tool (Screenshot Mimic):</strong> Switch history table state:</span>
+          <button class="demo-btn active" id="demo-state-normal">Loaded (Normal)</button>
+          <button class="demo-btn" id="demo-state-loading">Loading State (As In Screenshot)</button>
+          <button class="demo-btn" id="demo-state-empty">Empty State</button>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="../../js/layout.js"></script>
+  <script type="module" src="../../js/history.js"></script>
+</body>
+</html>

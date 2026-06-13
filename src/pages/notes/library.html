@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Notes - AdaptQuiz</title>
+  <link rel="stylesheet" href="../../css/global.css">
+  <style>
+    /* Demo Controls */
+    .demo-controls {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px dashed rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      font-size: 13px;
+      align-items: center;
+      color: var(--text-secondary);
+    }
+    
+    body.light-theme .demo-controls {
+      background: rgba(0, 0, 0, 0.02);
+      border: 1px dashed rgba(0, 0, 0, 0.1);
+    }
+
+    .demo-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 4px 10px;
+      color: var(--text-primary);
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all var(--transition-speed);
+    }
+
+    body.light-theme .demo-btn {
+      background: rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .demo-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--accent-cyan);
+    }
+
+    .demo-btn.active {
+      background: var(--primary-gradient);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .error-text-centered {
+      text-align: center;
+      padding: 40px !important;
+      color: #f87171 !important; /* Soft light red */
+      font-weight: 500;
+    }
+
+    .empty-text-centered {
+      text-align: center;
+      padding: 40px !important;
+      color: var(--text-muted) !important;
+    }
+
+    /* Actions styling */
+    .action-btn-quiz {
+      color: var(--accent-cyan);
+    }
+    .action-btn-quiz:hover {
+      background-color: rgba(0, 210, 255, 0.1);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <!-- Blurry Background Elements -->
+  <div class="glow-blob glow-blob-purple"></div>
+  <div class="glow-blob glow-blob-cyan"></div>
+
+  <div class="app-container">
+    <!-- Dynamic Header -->
+    <header class="app-header" id="app-header"></header>
+    
+    <div class="main-wrapper">
+      <!-- Dynamic Sidebar -->
+      <aside class="sidebar" id="app-sidebar"></aside>
+      
+      <!-- Main Content -->
+      <main class="content-area animate-fade-in-up">
+        
+        <div class="page-title-container">
+          <h1 class="page-title">My Notes</h1>
+          <a href="/src/pages/notes/upload.html" class="btn-primary-gradient">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+            Upload Note
+          </a>
+        </div>
+
+        <!-- Notes Table Panel -->
+        <div class="table-container">
+          <table class="custom-table" id="notes-table">
+            <thead>
+              <tr>
+                <th style="width: 35%">Title</th>
+                <th style="width: 15%">Type</th>
+                <th style="width: 15%">Status</th>
+                <th style="width: 20%">Date Added</th>
+                <th style="width: 15%">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="notes-table-body">
+              <!-- Content injected dynamically by library.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Demo Control Panel to replicate screenshot states -->
+        <div class="demo-controls">
+          <span><strong>Developer Tool (Screenshot Mimic):</strong> Switch notes table state:</span>
+          <button class="demo-btn active" id="demo-state-normal">Loaded (Normal)</button>
+          <button class="demo-btn" id="demo-state-error">Error State (As In Screenshot)</button>
+          <button class="demo-btn" id="demo-state-empty">Empty State</button>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="../../js/layout.js"></script>
+  <script type="module" src="../../js/library.js"></script>
+</body>
+</html>
